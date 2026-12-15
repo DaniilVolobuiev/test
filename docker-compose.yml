@@ -1,0 +1,11 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      UPSTREAM_URL: http://httpbin:8080
+    depends_on:
+      - httpbin
+  httpbin:
+    image: mccutchen/go-httpbin:2.26.0
